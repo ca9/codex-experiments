@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grid Energy Tapestry</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <header class="top-bar">
+      <div class="title-block">
+        <h1>Grid Pulse Tapestry</h1>
+        <p>Realtime artistry of the energy mix at hourly resolution.</p>
+      </div>
+      <div class="timestamp">
+        <span class="timestamp__label">Current frame</span>
+        <span class="timestamp__value" id="clock-time"></span>
+        <span class="tag tag--live">LIVE</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel--wide" id="mix-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Supply Tapestry</h2>
+            <p>A layered flow of generation sources, breathing with each hour.</p>
+          </div>
+          <div class="legend" id="mix-legend"></div>
+        </div>
+        <svg id="mix-chart" aria-labelledby="mix-title mix-desc"></svg>
+        <div class="panel-footer metrics" id="mix-footer">
+          <div class="metric">
+            <span>Supply</span>
+            <strong id="supply-value"></strong>
+          </div>
+          <div class="metric">
+            <span>Demand</span>
+            <strong id="demand-value"></strong>
+          </div>
+          <div class="metric">
+            <span>Carbon intensity</span>
+            <strong id="carbon-value"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="net-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Grid Balance Waveform</h2>
+            <p>Net surplus and strain animated across the last 24 hours.</p>
+          </div>
+        </div>
+        <svg id="net-chart" aria-labelledby="net-title net-desc"></svg>
+        <div class="panel-footer metrics">
+          <div class="metric">
+            <span>Net flow</span>
+            <strong id="net-value"></strong>
+          </div>
+          <div class="metric">
+            <span>Stability</span>
+            <strong id="stability-tag"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="storage-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Storage Reservoir</h2>
+            <p>A luminous gauge for grid reserves.</p>
+          </div>
+        </div>
+        <svg id="storage-gauge" aria-labelledby="storage-title storage-desc"></svg>
+        <div class="panel-footer metrics metrics--centered">
+          <div class="metric">
+            <span>Reserve level</span>
+            <strong id="storage-value"></strong>
+          </div>
+          <div class="metric">
+            <span>Flow state</span>
+            <strong id="storage-status"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--full" id="heatmap-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Forecast Horizon</h2>
+            <p>Seven days of projected demand intensity at an hourly cadence.</p>
+          </div>
+          <div class="legend legend--gradient">
+            <span>Low</span>
+            <div class="legend__gradient"></div>
+            <span>High</span>
+          </div>
+        </div>
+        <svg id="heatmap" aria-labelledby="heatmap-title heatmap-desc"></svg>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Crafted with dummy data for storytelling — inspired by tactile energy fabrics
+        from the future.
+      </p>
+    </footer>
+  </body>
+</html>
